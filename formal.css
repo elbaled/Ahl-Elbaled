@@ -42,3 +42,36 @@ body{font-family:"Tajawal","Cairo","Segoe UI",Tahoma,Arial,sans-serif;background
 .contact-item{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--background)}
 .contact-item b{display:block;color:var(--primary-deep);margin-bottom:4px}
 .contact-item a{color:var(--primary);font-weight:700;word-break:break-all}
+
+/* ===== Background word: change this one line to change the word on every page ===== */
+:root{--bg-word:"المنشية";}
+body::before{
+  content:var(--bg-word);
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(90px,25vw,380px);font-weight:900;line-height:1;white-space:nowrap;
+  color:rgba(11,93,75,.14);pointer-events:none;z-index:0;user-select:none;
+}
+.main-header,main,.main-footer,.page-hero,.page-body{position:relative;z-index:1}
+.section,.search-section{background:transparent}
+.hero{background:linear-gradient(135deg,rgba(6,56,45,.97),rgba(11,93,75,.97))}
+
+/* ===== Motion (subtle, respects reduced-motion) ===== */
+@keyframes gdFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes gdFade{from{opacity:0}to{opacity:1}}
+.hero-badge,.hero h1,.hero-text p,.hero-actions{animation:gdFadeUp .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-badge{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero-text p{animation-delay:.28s}.hero-actions{animation-delay:.4s}
+.main-header{transition:box-shadow .3s ease,background-color .3s ease}
+.main-header.is-scrolled{box-shadow:0 6px 24px rgba(16,24,21,.10)}
+.gd-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--gd-delay,0ms)}
+.gd-reveal.gd-in{opacity:1;transform:none}
+.category-card,.service-card,.number-card,.primary-btn,.secondary-btn,.call-btn,.login-btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+.category-card:hover,.service-card:hover,.number-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(16,24,21,.12);border-color:#c9d6d0}
+.category-card:active,.primary-btn:active,.secondary-btn:active,.call-btn:active{transform:scale(.97)}
+.category-icon,.number-icon{transition:transform .3s ease,background-color .3s ease}
+.category-card:hover .category-icon{transform:scale(1.08);background:#dcebe6}
+.modal.active .modal-content{animation:gdFadeUp .3s ease both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .gd-reveal{opacity:1;transform:none}
+}
+.doc,.category-card,.service-card,.number-card,.add-service-box{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}

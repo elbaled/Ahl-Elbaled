@@ -1,0 +1,33 @@
+{
+  "_note": "DRAFT for review. Merge into the existing rules, do not replace them. Must be tested in the Firebase Rules Playground before publishing. Assumes users/{uid}/status == 'approved' for active accounts and users/{uid}/role == 'admin' for admins, as admin.html uses them.",
+  "rules": {
+    "chat": {
+      "messages": {
+        ".read": "auth != null && root.child('users/'+auth.uid+'/status').val() === 'approved'",
+        ".indexOn": ["ts"],
+        "$id": {
+          ".write": "auth != null && ((!data.exists() && newData.exists() && root.child('users/'+auth.uid+'/status').val() === 'approved' && !root.child('chatMuted/'+auth.uid).exists()) || root.child('users/'+auth.uid+'/role').val() === 'admin')",
+          ".validate": "newData.hasChildren(['uid','name','text','ts']) && newData.child('uid').val() === auth.uid && newData.child('name').val() === root.child('users/'+auth.uid+'/name').val() && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 500 && newData.child('ts').val() === now && !newData.child('extra').exists()",
+          "$other": {".validate": false}
+        }
+      }
+    },
+    "chatLast": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && newData.val() === now && (!data.exists() || data.val() < now - 3000)"
+      }
+    },
+    "chatMuted": {
+      ".read": "auth != null && root.child('users/'+auth.uid+'/role').val() === 'admin'",
+      "$uid": {".write": "auth != null && root.child('users/'+auth.uid+'/role').val() === 'admin'"}
+    },
+    "chatReports": {
+      ".read": "auth != null && root.child('users/'+auth.uid+'/role').val() === 'admin'",
+      "$id": {".write": "auth != null && !data.exists()", ".validate": "newData.hasChildren(['messageId','by','ts'])"}
+    },
+    "chatRead": {
+      "$uid": {".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isNumber()"}
+    }
+  }
+}
